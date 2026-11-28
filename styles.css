@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
-
 :root {
   color-scheme: light;
   --ink: #1d2638;
@@ -10,7 +8,7 @@
   --blue: #4465e8;
   --blue-dark: #3453ce;
   --shadow: 0 8px 26px rgb(34 53 89 / 4%);
-  font-family: "DM Sans", sans-serif;
+  font-family: "Aptos", "Segoe UI", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -58,7 +56,7 @@ button { cursor: pointer; }
 .page-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 27px; }
 .eyebrow { margin: 0 0 8px; font-size: 9px; }
 h1, h2, p { margin-top: 0; }
-h1, h2 { font-family: Manrope, "DM Sans", sans-serif; }
+h1, h2 { font-family: "Aptos Display", "Segoe UI", sans-serif; }
 h1 { margin-bottom: 6px; font-size: clamp(24px, 2.4vw, 29px); font-weight: 700; letter-spacing: -.9px; }
 h1 span { color: #e9b55b; font-size: 18px; vertical-align: 4px; }
 .page-subtitle { margin: 0; color: var(--muted); font-size: 12px; }
@@ -69,7 +67,7 @@ h1 span { color: #e9b55b; font-size: 18px; vertical-align: 4px; }
 .stat-icon.violet { background: #f2efff; color: #9272df; }
 .stat-icon.green { background: #e8f8f0; color: #42b889; }
 .stat-card p { margin: 1px 0 7px; color: #758197; font-size: 11px; }
-.stat-card strong { display: block; font-family: Manrope, sans-serif; font-size: 24px; line-height: 1.1; }
+.stat-card strong { display: block; font-family: "Aptos Display", "Segoe UI", sans-serif; font-size: 24px; line-height: 1.1; }
 .stat-card small { display: block; margin-top: 6px; color: #a4adbb; font-size: 10px; }
 .stat-trend { position: absolute; top: 17px; right: 18px; color: #b9c3d1; font-size: 13px; }
 .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, .85fr); gap: 17px; }

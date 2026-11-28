@@ -32,10 +32,15 @@ function loadState() {
 function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    return true;
   } catch (error) {
-    showToast("Could not save data. Check your browser storage settings.");
     console.error("Could not save campus data.", error);
+    return false;
   }
+}
+
+function newId() {
+  return globalThis.crypto?.randomUUID?.() || `record-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
 function escapeHTML(value) {
@@ -234,7 +239,7 @@ function saveRecord(event) {
     else {
       const current = state.students.find(student => student.id === editing.id);
       const record = {
-        id: editing.id || crypto.randomUUID(),
+        id: editing.id || newId(),
         name: data.name.trim(),
         studentId: data.studentId.trim(),
         email: data.email.trim(),
@@ -252,7 +257,7 @@ function saveRecord(event) {
     if (duplicateCode) message = "That department code is already in use.";
     else {
       const current = state.departments.find(department => department.id === editing.id);
-      const record = { id: editing.id || crypto.randomUUID(), name: data.name.trim(), code: data.code.trim().toUpperCase() };
+      const record = { id: editing.id || newId(), name: data.name.trim(), code: data.code.trim().toUpperCase() };
       if (current) Object.assign(current, record);
       else state.departments.push(record);
     }
@@ -262,10 +267,10 @@ function saveRecord(event) {
     error.hidden = false;
     return;
   }
-  saveState();
+  const saved = saveState();
   render();
   dialog.close();
-  showToast(editing.id ? "Record updated." : "Record added.");
+  showToast(saved ? (editing.id ? "Record updated." : "Record added.") : "Could not save data in browser storage.");
   editing = null;
 }
 
@@ -273,9 +278,9 @@ function deleteStudent(id) {
   const student = state.students.find(item => item.id === id);
   if (!student || !window.confirm(`Delete the student record for ${student.name}?`)) return;
   state.students = state.students.filter(item => item.id !== id);
-  saveState();
+  const saved = saveState();
   render();
-  showToast("Student record deleted.");
+  showToast(saved ? "Student record deleted." : "Could not save data in browser storage.");
 }
 
 function deleteDepartment(id) {
@@ -285,9 +290,9 @@ function deleteDepartment(id) {
   const detail = count ? ` ${count} student record${count === 1 ? "" : "s"} will become unassigned.` : "";
   if (!window.confirm(`Delete ${department.name}?${detail}`)) return;
   state.departments = state.departments.filter(item => item.id !== id);
-  saveState();
+  const saved = saveState();
   render();
-  showToast("Department deleted.");
+  showToast(saved ? "Department deleted." : "Could not save data in browser storage.");
 }
 
 function exportCSV() {
@@ -296,7 +301,11 @@ function exportCSV() {
     const department = getDepartment(student.departmentId);
     return [student.studentId, student.name, student.email, department?.name || "", department?.code || "", student.year, student.status];
   });
-  const csv = [header, ...rows].map(row => row.map(value => `"${String(value ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
+  const csv = [header, ...rows].map(row => row.map(value => {
+    const text = String(value ?? "");
+    const safeText = /^[\s]*[=+\-@]/.test(text) ? `'${text}` : text;
+    return `"${safeText.replace(/"/g, '""')}"`;
+  }).join(",")).join("\r\n");
   const url = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
   const link = document.createElement("a");
   link.href = url;
